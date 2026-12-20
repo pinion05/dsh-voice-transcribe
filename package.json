@@ -1,0 +1,58 @@
+{
+  "name": "dsh-voice-transcribe",
+  "version": "2.0.0",
+  "description": "Voice input for the DeepSeek Harness composer with a pluggable speech backend: record in the browser, the Host transcribes through whatever runs your model — the bundled local Cohere Transcribe 2 server (CPU, open weights, no key), Whisper (faster-whisper, whisper.cpp, vLLM, Ollama, speaches), any OpenAI-compatible /v1/audio/transcriptions endpoint, the Local Wispr gateway, or a fully custom HTTP endpoint — and auto-sends the transcript to the Session in the background, so the page may close. Wake mode (\"hey deepseek\"): hands-free listening, Nano-speed verification, auto record/stop/transcribe/Steer. Speak mode reads plain assistant replies through the local edge-tts bridge. Needs ffmpeg.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "docs",
+    "local-server"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "icon": "icon.svg",
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.2.1",
+    "@deepseek-ai/schemastery": "~3.20.1"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.3"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "voice-input",
+    "dictation",
+    "speech-to-text",
+    "cohere-transcribe",
+    "whisper",
+    "vllm",
+    "ollama",
+    "wake-word"
+  ]
+}

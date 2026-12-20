@@ -1,0 +1,17 @@
+# Voice Transcribe bundle patch — one standalone row; no experimental voice stack.
+# Backend is pluggable (Settings → Plugins → Voice Transcribe). This row ships
+# pointing at the bundled local server (open Cohere Transcribe 2 weights on CPU,
+# 127.0.0.1:8815 — `systemctl --user start cohere-transcribe`); no API key on loopback.
+# Other backends: backend: openai (vLLM / Ollama / OpenAI / speaches…) with baseUrl,
+# whisper-cpp, raw (Local Wispr gateway) or custom. wakeLanguage is pinned: language
+# auto-detection is unreliable on the 2.8 s wake clip.
+- insert:
+    - id: voice-transcribe
+      name: 'dsh-voice-transcribe'
+      config:
+        backend: cohere
+        baseUrl: http://127.0.0.1:8815
+        model: cohere-transcribe-2.0
+        wakeModel: cohere-transcribe-2.0-nano
+        language: ko
+        wakeLanguage: ko

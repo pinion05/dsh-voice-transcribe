@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Voice Transcribe",
+    "description": "Standalone voice input for the composer with a pluggable speech backend. The default runs Cohere's open Transcribe 2 weights on this machine (local server, no key, no rate limit); point it at Whisper (faster-whisper, whisper.cpp, vLLM, Ollama, speaches), any OpenAI-compatible /v1/audio/transcriptions endpoint, the Local Wispr gateway, or a custom HTTP endpoint whose path, fields, headers and response path you set — model names are configuration, never hard-coded. Click the microphone to record; the Host transcribes in the background and auto-sends the transcript to the Session as a user message (the page may close after the upload; cancel with ✕/Esc until sent). Wake mode (\"hey deepseek\") keeps listening, verifies the wake phrase from a 2.8 s clip, then records, auto-detects the end, transcribes and Steers the running turn. The speaker button reads plain assistant messages through the local edge-tts bridge. Requires ffmpeg and a backend (the bundled local server installs with local-server/install.sh)."
+  }
+}

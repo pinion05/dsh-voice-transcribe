@@ -1,0 +1,29 @@
+# systemd USER unit template. Install:
+#   mkdir -p ~/.config/systemd/user && cp cohere-transcribe.service ~/.config/systemd/user/
+#   sed -i "s|%h|$HOME|g" ~/.config/systemd/user/cohere-transcribe.service
+#   systemctl --user daemon-reload && systemctl --user enable --now cohere-transcribe
+[Unit]
+Description=Cohere Transcribe 2 Nano — local ASR (CPU) for dsh-voice-transcribe (8815)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=%h/cohere-transcribe-server/.venv/bin/python %h/cohere-transcribe-server/server.py
+WorkingDirectory=%h/cohere-transcribe-server
+Restart=on-failure
+RestartSec=3
+# Never let the model weights sit in swap: a request after an idle hour must
+# not pay to page 1.8 GB back in (that was the 9.7 s "first request").
+MemorySwapMax=0
+Environment=HF_HUB_DISABLE_TELEMETRY=1
+Environment=COHERE_TRANSCRIBE_HOST=127.0.0.1
+Environment=COHERE_TRANSCRIBE_PORT=8815
+# Both Cohere API model names resolve to the Nano weights on a CPU-only box.
+# For the 2B model set COHERE_TRANSCRIBE_MODEL=CohereLabs/cohere-transcribe-2.0
+# (~9 GB free RAM in float32, roughly 4x slower per request). With an NVIDIA GPU,
+# install CUDA torch instead of the CPU wheel and DEVICE becomes cuda automatically.
+Environment=COHERE_TRANSCRIBE_MODEL=CohereLabs/cohere-transcribe-2.0-nano
+Environment=COHERE_TRANSCRIBE_DTYPE=float32
+
+[Install]
+WantedBy=default.target

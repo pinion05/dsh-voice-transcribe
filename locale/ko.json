@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Voice Transcribe",
+    "description": "컴포저 독립 음성 입력 — 추론 백엔드를 자유롭게 갈아끼웁니다. 기본은 이 머신에서 Cohere Transcribe 2 오픈웨이트를 CPU로 돌리는 로컬 서버(키·한도 없음), 그 외 Whisper(faster-whisper·whisper.cpp·vLLM·Ollama·speaches), OpenAI 호환 /v1/audio/transcriptions 엔드포인트, Local Wispr 게이트웨이, 경로·필드·헤더·응답 경로를 직접 지정하는 custom 엔드포인트까지 — 모델 이름은 설정값일 뿐 하드코딩되지 않습니다. 마이크 버튼으로 녹음하면 호스트가 백그라운드에서 전사해 세션에 사용자 메시지로 자동 전송합니다(업로드 후에는 페이지를 나가도 됨; 전송 전까지 ✕/Esc로 취소). 웨이크 모드(\"헤이 딥시크\")는 상시 청취 중 2.8초 클립을 웨이크 모델로 전사해 문구를 확인한 뒤 자동 녹음·종료 판정·전사·스티어 전송까지 수행합니다. 스피커 버튼은 에이전트의 일반 메시지를 로컬 edge-tts 뉴럴 보이스로 읽어줍니다. 필요 사항: ffmpeg, 그리고 선택한 백엔드(로컬 서버는 local-server/install.sh)."
+  }
+}
